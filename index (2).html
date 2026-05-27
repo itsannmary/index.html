@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌙 Moonlight Café</title>
+<style>
+/* ============================================================
+   MOONLIGHT CAFÉ — Global Styles & Variables
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --midnight: #0a0a1a;
+  --deep-navy: #0d1b3e;
+  --navy: #132247;
+  --indigo: #1e3a6e;
+  --lavender: #9b8ec4;
+  --soft-purple: #c3aee8;
+  --moon-white: #f0eaff;
+  --warm-cream: #fff8e7;
+  --amber: #f5a623;
+  --golden: #ffd700;
+  --warm-orange: #ff8c42;
+  --rose: #ff6b9d;
+  --mint: #7fffd4;
+  --teal: #2dd4bf;
+  --wood-dark: #5c3d2e;
+  --wood-mid: #8b5e3c;
+  --wood-light: #c4956a;
+  --glass: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.15);
+  --shadow-glow: 0 0 20px rgba(155,142,196,0.4);
+  --font-title: 'Bubblegum Sans', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--midnight);
+  color: var(--moon-white);
+  overflow: hidden;
+  user-select: none;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.screen.active { display: flex; }
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loading-screen {
+  background: radial-gradient(ellipse at 50% 30%, #1a1040 0%, #0a0a1a 70%);
+  z-index: 9999;
+}
+.loading-moon {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8e7, #ffd700 40%, #f5a623 80%);
+  box-shadow: 0 0 60px rgba(255,215,0,0.6), 0 0 120px rgba(255,215,0,0.3);
+  animation: moonPulse 2s ease-in-out infinite;
+  margin-bottom: 30px;
+}
+@keyframes moonPulse {
+  0%,100% { transform: scale(1); box-shadow: 0 0 60px rgba(255,215,0,0.6), 0 0 120px rgba(255,215,0,0.3); }
+  50% { transform: scale(1.05); box-shadow: 0 0 80px rgba(255,215,0,0.8), 0 0 160px rgba(255,215,0,0.4); }
+}
+.loading-title {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  color: var(--golden);
+  text-shadow: 0 0 20px rgba(255,215,0,0.8);
+  margin-bottom: 10px;
+}
+.loading-subtitle { color: var(--soft-purple); font-size: 1rem; margin-bottom: 30px; }
+.loading-bar-wrap {
+  width: 300px; height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden;
+}
+.loading-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--lavender), var(--golden));
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+.loading-tip { margin-top: 15px; font-size: 0.8rem; color: var(--lavender); font-style: italic; }
+
+/* ============================================================
+   MAIN MENU
+   ============================================================ */
+#menu-screen {
+  background: radial-gradient(ellipse at 50% 20%, #1e1050 0%, #0a0a1a 60%);
+  overflow: hidden;
+}
+.menu-bg-stars { position: absolute; inset: 0; pointer-events: none; }
+.menu-content { position: relative; z-index: 2; text-align: center; }
+.menu-logo {
+  font-family: var(--font-title);
+  font-size: 4.5rem;
+  color: var(--golden);
+  text-shadow: 0 0 30px rgba(255,215,0,0.9), 0 0 60px rgba(255,215,0,0.5);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.menu-tagline { color: var(--soft-purple); font-size: 1.1rem; margin-bottom: 50px; letter-spacing: 2px; }
+.menu-cafe-art {
+  font-size: 5rem;
+  margin-bottom: 40px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255,215,0,0.5));
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 36px;
+  border: none; border-radius: 50px;
+  font-family: var(--font-body); font-weight: 800; font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative; overflow: hidden;
+}
+.btn::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.2s;
+}
+.btn:hover::after { background: rgba(255,255,255,0.1); }
+.btn:active { transform: scale(0.96); }
+.btn-primary {
+  background: linear-gradient(135deg, #7c4dff, #b39ddb);
+  color: white;
+  box-shadow: 0 6px 25px rgba(124,77,255,0.5);
+  font-size: 1.3rem; padding: 18px 60px;
+  margin-bottom: 15px;
+}
+.btn-secondary {
+  background: var(--glass);
+  color: var(--moon-white);
+  border: 1px solid var(--glass-border);
+  margin: 5px;
+}
+.btn-danger {
+  background: linear-gradient(135deg, #c62828, #e53935);
+  color: white;
+}
+.btn-gold {
+  background: linear-gradient(135deg, #f5a623, #ffd700);
+  color: var(--wood-dark);
+}
+.menu-btns { display: flex; flex-direction: column; align-items: center; }
+.menu-version { position: absolute; bottom: 20px; color: var(--lavender); font-size: 0.75rem; opacity: 0.6; }
+
+/* ============================================================
+   GAME CANVAS
+   ============================================================ */
+#game-screen { background: var(--midnight); }
+#gameCanvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* ============================================================
+   HUD
+   ============================================================ */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 14px;
+  pointer-events: none;
+  z-index: 100;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+}
+.hud-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-weight: 700; font-size: 0.9rem;
+  backdrop-filter: blur(4px);
+}
+.hud-pill.coins { color: var(--golden); }
+.hud-pill.rep { color: var(--rose); }
+.hud-pill.night { color: var(--soft-purple); }
+.hud-pill.time { color: var(--teal); }
+#hud-pause-btn {
+  margin-left: auto;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; pointer-events: all;
+  font-size: 1rem; color: var(--moon-white);
+  transition: background 0.2s;
+}
+#hud-pause-btn:hover { background: rgba(255,255,255,0.15); }
+
+/* Rep bar */
+.rep-bar-wrap {
+  flex: 1; max-width: 200px; height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden;
+}
+.rep-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose), #ff9de2);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+/* Night timer */
+.night-timer-wrap {
+  flex: 1; max-width: 150px; height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden;
+}
+.night-timer-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), #7fffd4);
+  border-radius: 10px;
+  transition: width 0.3s linear;
+}
+
+/* ============================================================
+   OVERLAYS (pause, shop, gameover, win)
+   ============================================================ */
+.overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 200;
+}
+.overlay.active { display: flex; }
+.overlay-box {
+  background: linear-gradient(135deg, #1a1040, #0d1b3e);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 36px 48px;
+  max-width: 520px; width: 90%;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(124,77,255,0.3);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.overlay-title {
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+  color: var(--golden);
+  margin-bottom: 10px;
+}
+.overlay-sub { color: var(--soft-purple); margin-bottom: 24px; font-size: 0.95rem; }
+
+/* ============================================================
+   SHOP
+   ============================================================ */
+.shop-tabs {
+  display: flex; gap: 8px; margin-bottom: 20px;
+  flex-wrap: wrap; justify-content: center;
+}
+.shop-tab {
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--lavender);
+  cursor: pointer; font-weight: 700; font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.shop-tab.active, .shop-tab:hover {
+  background: rgba(124,77,255,0.3);
+  color: var(--moon-white);
+  border-color: var(--lavender);
+}
+.shop-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 20px;
+}
+.shop-item {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px; text-align: left;
+  cursor: pointer; transition: all 0.2s;
+}
+.shop-item:hover { background: rgba(255,255,255,0.1); border-color: var(--lavender); }
+.shop-item.owned { opacity: 0.5; cursor: default; }
+.shop-item.maxed { background: rgba(255,215,0,0.05); border-color: var(--golden); }
+.shop-item-icon { font-size: 1.8rem; margin-bottom: 4px; }
+.shop-item-name { font-weight: 700; font-size: 0.85rem; color: var(--moon-white); }
+.shop-item-desc { font-size: 0.72rem; color: var(--lavender); margin: 2px 0; }
+.shop-item-cost { font-weight: 800; color: var(--golden); font-size: 0.85rem; }
+.shop-item-cost.cant-afford { color: #e53935; }
+
+/* ============================================================
+   RECIPE BOOK
+   ============================================================ */
+.recipe-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px; margin-bottom: 20px;
+}
+.recipe-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px 8px; text-align: center;
+}
+.recipe-card.locked { opacity: 0.4; }
+.recipe-icon { font-size: 2rem; margin-bottom: 6px; }
+.recipe-name { font-size: 0.78rem; font-weight: 700; color: var(--moon-white); }
+.recipe-type { font-size: 0.68rem; color: var(--lavender); }
+.recipe-time { font-size: 0.68rem; color: var(--teal); margin-top: 2px; }
+
+/* ============================================================
+   PREP PANEL
+   ============================================================ */
+#prep-panel {
+  position: absolute;
+  bottom: 10px; left: 50%; transform: translateX(-50%);
+  display: none;
+  background: rgba(10,10,26,0.92);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 12px 20px;
+  z-index: 150;
+  min-width: 320px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 30px rgba(124,77,255,0.3);
+}
+#prep-panel.active { display: block; }
+.prep-title { font-family: var(--font-title); font-size: 1.1rem; color: var(--golden); margin-bottom: 8px; text-align: center; }
+.prep-items {
+  display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+}
+.prep-item {
+  display: flex; flex-direction: column; align-items: center;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 8px 14px;
+  cursor: pointer; transition: all 0.2s;
+  min-width: 70px;
+}
+.prep-item:hover { background: rgba(255,255,255,0.14); border-color: var(--golden); transform: translateY(-2px); }
+.prep-item.selected { background: rgba(255,215,0,0.15); border-color: var(--golden); }
+.prep-item span:first-child { font-size: 1.6rem; }
+.prep-item span:last-child { font-size: 0.68rem; color: var(--lavender); margin-top: 2px; }
+
+/* Prep progress bar */
+.prep-progress-wrap {
+  margin-top: 10px; height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px; overflow: hidden;
+}
+.prep-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--golden));
+  border-radius: 10px;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ============================================================
+   NOTIFICATIONS
+   ============================================================ */
+#notifications {
+  position: absolute;
+  top: 60px; right: 10px;
+  display: flex; flex-direction: column; gap: 6px;
+  z-index: 300; pointer-events: none;
+}
+.notif {
+  background: rgba(10,10,26,0.9);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 0.82rem; font-weight: 700;
+  animation: notifIn 0.3s ease, notifOut 0.3s ease 1.7s forwards;
+  backdrop-filter: blur(4px);
+}
+.notif.good { color: var(--mint); border-color: var(--teal); }
+.notif.bad { color: #ff8a80; border-color: #e53935; }
+.notif.info { color: var(--soft-purple); }
+@keyframes notifIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes notifOut { from { opacity: 1; } to { opacity: 0; transform: translateX(30px); } }
+
+/* ============================================================
+   SPEECH BUBBLES (DOM layer)
+   ============================================================ */
+.order-bubble {
+  position: absolute;
+  background: var(--warm-cream);
+  color: #333;
+  border-radius: 14px;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 50;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.order-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px; left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: var(--warm-cream);
+  border-bottom: none;
+}
+
+/* ============================================================
+   ACHIEVEMENT POPUP
+   ============================================================ */
+#achievement-popup {
+  position: absolute;
+  top: 70px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, #2d1b69, #1a1040);
+  border: 1px solid var(--golden);
+  border-radius: 16px;
+  padding: 12px 24px;
+  display: none; align-items: center; gap: 12px;
+  z-index: 400;
+  box-shadow: 0 0 30px rgba(255,215,0,0.4);
+  animation: achieveIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+#achievement-popup.show { display: flex; }
+@keyframes achieveIn { from { opacity:0; transform: translateX(-50%) translateY(-20px) scale(0.8); } to { opacity:1; transform: translateX(-50%) translateY(0) scale(1); } }
+.achieve-icon { font-size: 2rem; }
+.achieve-text { }
+.achieve-label { font-size: 0.7rem; color: var(--golden); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.achieve-name { font-weight: 800; color: var(--moon-white); font-size: 0.95rem; }
+
+/* ============================================================
+   COMBO
+   ============================================================ */
+#combo-display {
+  position: absolute;
+  top: 60px; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  color: var(--golden);
+  text-shadow: 0 0 20px rgba(255,215,0,0.9);
+  display: none;
+  z-index: 300;
+  animation: comboPop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events: none;
+}
+#combo-display.show { display: block; }
+@keyframes comboPop { from { transform: translateX(-50%) scale(0.5); opacity:0; } to { transform: translateX(-50%) scale(1); opacity:1; } }
+
+/* ============================================================
+   GAME OVER / WIN
+   ============================================================ */
+.stat-row {
+  display: flex; justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.9rem;
+}
+.stat-row span:first-child { color: var(--lavender); }
+.stat-row span:last-child { font-weight: 700; color: var(--moon-white); }
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+.settings-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.settings-label { font-size: 0.9rem; color: var(--moon-white); }
+input[type=range] {
+  -webkit-appearance: none;
+  width: 120px; height: 6px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px; outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--lavender);
+  cursor: pointer;
+}
+
+/* ============================================================
+   TUTORIAL
+   ============================================================ */
+#tutorial-panel {
+  position: absolute;
+  bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: rgba(10,10,26,0.93);
+  border: 1px solid var(--lavender);
+  border-radius: 16px;
+  padding: 14px 20px;
+  max-width: 400px; width: 90%;
+  z-index: 160;
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+.tut-title { font-family: var(--font-title); font-size: 1.1rem; color: var(--golden); margin-bottom: 6px; }
+.tut-text { font-size: 0.82rem; color: var(--soft-purple); line-height: 1.5; }
+.tut-step { font-size: 0.7rem; color: var(--lavender); margin-top: 6px; }
+
+/* ============================================================
+   STARS BG (menu)
+   ============================================================ */
+.star-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* ============================================================
+   FLOATING EMOJI EFFECTS
+   ============================================================ */
+.float-emoji {
+  position: absolute;
+  font-size: 1.5rem;
+  pointer-events: none;
+  z-index: 500;
+  animation: floatUp 1.2s ease-out forwards;
+}
+@keyframes floatUp {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-80px) scale(1.4); }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOADING SCREEN
+     ============================================================ -->
+<div id="loading-screen" class="screen active">
+  <div class="loading-moon"></div>
+  <div class="loading-title">🌙 Moonlight Café</div>
+  <div class="loading-subtitle">A cozy magical nighttime café ✨</div>
+  <div class="loading-bar-wrap">
+    <div class="loading-bar" id="loading-bar" style="width:0%"></div>
+  </div>
+  <div class="loading-tip" id="loading-tip">Brewing the first pot of Moon Latte...</div>
+</div>
+
+<!-- ============================================================
+     MAIN MENU
+     ============================================================ -->
+<div id="menu-screen" class="screen">
+  <canvas class="menu-bg-stars" id="menuStarsCanvas"></canvas>
+  <div class="menu-content">
+    <div class="menu-cafe-art">🏮🍃🌕</div>
+    <div class="menu-logo">Moonlight Café</div>
+    <div class="menu-tagline">✦ a cozy magical nighttime café ✦</div>
+    <div class="menu-btns">
+      <button class="btn btn-primary" id="btn-start">☕ Start Night</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+        <button class="btn btn-secondary" id="btn-continue" style="display:none">🌙 Continue</button>
+        <button class="btn btn-secondary" id="btn-recipes">📖 Recipe Book</button>
+        <button class="btn btn-secondary" id="btn-settings-menu">⚙️ Settings</button>
+      </div>
+    </div>
+  </div>
+  <div class="menu-version">v1.0 — Moonlight Café</div>
+</div>
+
+<!-- ============================================================
+     GAME SCREEN
+     ============================================================ -->
+<div id="game-screen" class="screen">
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-pill coins">🪙 <span id="hud-coins">0</span></div>
+    <div class="hud-pill rep">⭐ <span id="hud-rep">50</span></div>
+    <div class="rep-bar-wrap"><div class="rep-bar" id="hud-rep-bar" style="width:50%"></div></div>
+    <div class="hud-pill night">🌙 Night <span id="hud-night">1</span></div>
+    <div class="night-timer-wrap"><div class="night-timer-bar" id="hud-timer-bar" style="width:100%"></div></div>
+    <div class="hud-pill time">⏱ <span id="hud-time">3:00</span></div>
+    <div id="hud-pause-btn">⏸</div>
+  </div>
+
+  <!-- Notifications -->
+  <div id="notifications"></div>
+
+  <!-- Combo -->
+  <div id="combo-display"></div>
+
+  <!-- Achievement popup -->
+  <div id="achievement-popup">
+    <div class="achieve-icon" id="achieve-icon">🏆</div>
+    <div class="achieve-text">
+      <div class="achieve-label">Achievement Unlocked!</div>
+      <div class="achieve-name" id="achieve-name">First Brew</div>
+    </div>
+  </div>
+
+  <!-- Prep Panel -->
+  <div id="prep-panel">
+    <div class="prep-title" id="prep-title">Preparing order...</div>
+    <div class="prep-items" id="prep-items"></div>
+    <div class="prep-progress-wrap">
+      <div class="prep-progress-bar" id="prep-progress"></div>
+    </div>
+  </div>
+
+  <!-- Tutorial Panel -->
+  <div id="tutorial-panel">
+    <div class="tut-title">🌙 Welcome to Moonlight Café!</div>
+    <div class="tut-text" id="tut-text">Use <strong>WASD / Arrow Keys</strong> to move your bunny. Walk to the 🧑‍🍳 kitchen counter to prepare orders!</div>
+    <div class="tut-step" id="tut-step">Step 1 / 4</div>
+  </div>
+
+  <!-- PAUSE OVERLAY -->
+  <div class="overlay" id="pause-overlay">
+    <div class="overlay-box">
+      <div class="overlay-title">⏸ Paused</div>
+      <div class="overlay-sub">Take a breath ✨</div>
+      <button class="btn btn-primary" id="btn-resume" style="margin-bottom:12px">▶️ Resume</button>
+      <br>
+      <button class="btn btn-secondary" id="btn-shop">🛒 Upgrade Shop</button>
+      <button class="btn btn-secondary" id="btn-recipe-pause">📖 Recipes</button>
+      <button class="btn btn-secondary" id="btn-settings-pause">⚙️ Settings</button>
+      <br><br>
+      <button class="btn btn-danger" id="btn-quit">🚪 Quit to Menu</button>
+    </div>
+  </div>
+
+  <!-- SHOP OVERLAY -->
+  <div class="overlay" id="shop-overlay">
+    <div class="overlay-box">
+      <div class="overlay-title">🛒 Upgrade Shop</div>
+      <div class="overlay-sub">Coins: <strong id="shop-coins" style="color:var(--golden)">0</strong> 🪙</div>
+      <div class="shop-tabs">
+        <div class="shop-tab active" data-tab="café">🏠 Café</div>
+        <div class="shop-tab" data-tab="skills">⚡ Skills</div>
+        <div class="shop-tab" data-tab="decor">🎨 Decor</div>
+      </div>
+      <div class="shop-grid" id="shop-grid"></div>
+      <button class="btn btn-secondary" id="btn-close-shop">← Back</button>
+    </div>
+  </div>
+
+  <!-- RECIPE OVERLAY -->
+  <div class="overlay" id="recipe-overlay">
+    <div class="overlay-box">
+      <div class="overlay-title">📖 Recipe Book</div>
+      <div class="overlay-sub">Discovered recipes</div>
+      <div class="recipe-grid" id="recipe-grid"></div>
+      <button class="btn btn-secondary" id="btn-close-recipe">← Back</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS OVERLAY -->
+  <div class="overlay" id="settings-overlay">
+    <div class="overlay-box">
+      <div class="overlay-title">⚙️ Settings</div>
+      <div class="settings-row">
+        <span class="settings-label">🎵 Music Volume</span>
+        <input type="range" id="vol-music" min="0" max="100" value="50">
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">🔊 SFX Volume</span>
+        <input type="range" id="vol-sfx" min="0" max="100" value="70">
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">✨ Particles</span>
+        <input type="range" id="particles-count" min="10" max="80" value="40">
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">🔔 Notifications</span>
+        <input type="checkbox" id="notif-toggle" checked style="width:24px;height:24px;cursor:pointer">
+      </div>
+      <br>
+      <button class="btn btn-secondary" id="btn-close-settings">← Back</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER OVERLAY -->
+  <div class="overlay" id="gameover-overlay">
+    <div class="overlay-box">
+      <div class="overlay-title">😢 Night Over</div>
+      <div class="overlay-sub" id="go-subtitle">The café closed early...</div>
+      <div id="go-stats"></div>
+      <br>
+      <button class="btn btn-primary" id="btn-retry" style="margin-bottom:12px">🔄 Try Again</button>
+      <br>
+      <button class="btn btn-secondary" id="btn-go-menu">🏠 Main Menu</button>
+    </div>
+  </div>
+
+  <!-- WIN OVERLAY -->
+  <div class="overlay" id="win-overlay">
+    <div class="overlay-box">
+      <div class="overlay-title" id="win-title">🌟 Night Complete!</div>
+      <div class="overlay-sub" id="win-subtitle">Wonderful work!</div>
+      <div id="win-stats"></div>
+      <br>
+      <button class="btn btn-gold" id="btn-next-night" style="margin-bottom:12px">🌙 Next Night →</button>
+      <br>
+      <button class="btn btn-secondary" id="btn-win-shop">🛒 Visit Shop First</button>
+    </div>
+  </div>
+
+</div><!-- end game-screen -->
+
+<script>
+/* ================================================================
+   MOONLIGHT CAFÉ — Complete Game Engine
+   ================================================================ */
+
+// ----------------------------------------------------------------
+// CONSTANTS & DATA
+// ----------------------------------------------------------------
+
+const CANVAS_W = 800;
+const CANVAS_H = 540;
+
+const MENU_ITEMS = [
+  { id: 'moon_latte',    name: 'Moon Latte',       icon: '☕', type: 'drink',  time: 2.5, price: 18, color: '#c4956a', unlockAt: 0 },
+  { id: 'hot_choco',     name: 'Hot Chocolate',    icon: '🍫', type: 'drink',  time: 2.0, price: 15, color: '#5c3d2e', unlockAt: 0 },
+  { id: 'lavender_tea',  name: 'Lavender Tea',     icon: '🫖', type: 'drink',  time: 2.0, price: 16, color: '#c3aee8', unlockAt: 0 },
+  { id: 'crystal_soda',  name: 'Crystal Soda',     icon: '🥤', type: 'drink',  time: 1.5, price: 12, color: '#7fffd4', unlockAt: 2 },
+  { id: 'matcha',        name: 'Midnight Matcha',  icon: '🍵', type: 'drink',  time: 2.0, price: 17, color: '#2dd4bf', unlockAt: 2 },
+  { id: 'cloud_tea',     name: 'Vanilla Cloud Tea',icon: '☁️', type: 'drink',  time: 2.5, price: 20, color: '#f0eaff', unlockAt: 3 },
+  { id: 'cappuccino',    name: 'Dreamy Cappuccino',icon: '🫧', type: 'drink',  time: 3.0, price: 22, color: '#d4a76a', unlockAt: 4 },
+  { id: 'moon_cookies',  name: 'Moon Cookies',     icon: '🌙', type: 'dessert',time: 1.5, price: 10, color: '#ffd700', unlockAt: 0 },
+  { id: 'galaxy_pancake',name: 'Galaxy Pancakes',  icon: '🥞', type: 'dessert',time: 3.0, price: 24, color: '#9b8ec4', unlockAt: 1 },
+  { id: 'fairy_cake',    name: 'Fairy Berry Cake', icon: '🍰', type: 'dessert',time: 2.5, price: 20, color: '#ff6b9d', unlockAt: 1 },
+  { id: 'stardust_donut',name: 'Stardust Donuts',  icon: '🍩', type: 'dessert',time: 1.8, price: 14, color: '#b39ddb', unlockAt: 2 },
+  { id: 'honey_toast',   name: 'Honey Toast',      icon: '🍞', type: 'dessert',time: 2.0, price: 16, color: '#f5a623', unlockAt: 3 },
+  { id: 'macarons',      name: 'Magic Macarons',   icon: '🍬', type: 'dessert',time: 2.2, price: 18, color: '#ff9de2', unlockAt: 4 },
+];
+
+const CUSTOMER_TYPES = [
+  { id: 'witch',   name: 'Tiny Witch',     emoji: '🧙‍♀️', color: '#7c4dff', patience: 1.0, tip: 1.2 },
+  { id: 'fairy',   name: 'Fairy',          emoji: '🧚',   color: '#ff9de2', patience: 0.9, tip: 1.4 },
+  { id: 'dragon',  name: 'Baby Dragon',    emoji: '🐲',   color: '#ff6b42', patience: 1.3, tip: 1.1 },
+  { id: 'fox',     name: 'Fox Spirit',     emoji: '🦊',   color: '#ff8c42', patience: 1.1, tip: 1.0 },
+  { id: 'owl',     name: 'Hat Owl',        emoji: '🦉',   color: '#c4956a', patience: 1.2, tip: 1.3 },
+  { id: 'ghost',   name: 'Friendly Ghost', emoji: '👻',   color: '#e0e0e0', patience: 0.8, tip: 1.5 },
+  { id: 'elf',     name: 'Forest Elf',     emoji: '🧝',   color: '#2dd4bf', patience: 1.0, tip: 1.0 },
+  { id: 'catwiz',  name: 'Cat Wizard',     emoji: '🐱',   color: '#b39ddb', patience: 0.85,tip: 1.6 },
+];
+
+const TABLES = [
+  { id: 0, x: 120, y: 160, w: 80, h: 60 },
+  { id: 1, x: 260, y: 160, w: 80, h: 60 },
+  { id: 2, x: 400, y: 160, w: 80, h: 60 },
+  { id: 3, x: 540, y: 160, w: 80, h: 60 },
+  { id: 4, x: 120, y: 300, w: 80, h: 60 },
+  { id: 5, x: 260, y: 300, w: 80, h: 60 },
+  { id: 6, x: 400, y: 300, w: 80, h: 60 },
+  { id: 7, x: 540, y: 300, w: 80, h: 60 },
+];
+
+const SHOP_ITEMS = {
+  café: [
+    { id: 'better_tables',  name: 'Plush Tables',       icon: '🪑', desc: 'Customers stay longer', cost: 120, effect: 'patience+10', maxLevel: 3 },
+    { id: 'soft_lighting',  name: 'Soft Lanterns',      icon: '🏮', desc: 'Boosts reputation gain', cost: 80,  effect: 'rep+5',      maxLevel: 3 },
+    { id: 'bigger_cafe',    name: 'Bigger Café',        icon: '🏠', desc: 'More tables unlocked',  cost: 200, effect: 'tables+2',   maxLevel: 2 },
+    { id: 'kitchen_pro',    name: 'Pro Kitchen',        icon: '🔧', desc: 'Faster prep speed',     cost: 150, effect: 'speed+15',   maxLevel: 3 },
+  ],
+  skills: [
+    { id: 'speed_boost',    name: 'Swift Paws',         icon: '⚡', desc: 'Bunny moves faster',    cost: 90,  effect: 'move+10',    maxLevel: 4 },
+    { id: 'patience_charm', name: 'Patience Charm',     icon: '💎', desc: 'Customers wait longer', cost: 110, effect: 'patience+15',maxLevel: 3 },
+    { id: 'tip_magnet',     name: 'Tip Magnet',         icon: '🪙', desc: 'Higher tips earned',    cost: 130, effect: 'tip+20',     maxLevel: 3 },
+    { id: 'multi_prep',     name: 'Quick Hands',        icon: '🤲', desc: 'Prep time -20%',        cost: 160, effect: 'speed+20',   maxLevel: 3 },
+  ],
+  decor: [
+    { id: 'moon_carpet',    name: 'Moon Carpet',        icon: '🌙', desc: 'Cozy vibes +10',        cost: 60,  effect: 'rep+3',      maxLevel: 1 },
+    { id: 'fairy_lights',   name: 'Fairy Lights',       icon: '✨', desc: 'More sparkle effects',  cost: 70,  effect: 'particles',  maxLevel: 1 },
+    { id: 'fireplace',      name: 'Magic Fireplace',    icon: '🔥', desc: 'Warmth bonus',          cost: 140, effect: 'rep+8',      maxLevel: 1 },
+    { id: 'music_box',      name: 'Enchanted Jukebox',  icon: '🎵', desc: 'Mood music unlocked',   cost: 100, effect: 'tip+10',     maxLevel: 1 },
+  ],
+};
+
+const ACHIEVEMENTS = [
+  { id: 'first_brew',    name: 'First Brew',        icon: '☕', cond: s => s.totalServed >= 1 },
+  { id: 'night_owl',     name: 'Night Owl',          icon: '🦉', cond: s => s.night >= 3 },
+  { id: 'generous',      name: 'Generous Host',      icon: '💰', cond: s => s.totalCoins >= 500 },
+  { id: 'combo_king',    name: 'Combo King',         icon: '🔥', cond: s => s.maxCombo >= 5 },
+  { id: 'perfectionist', name: 'Perfectionist',      icon: '⭐', cond: s => s.rep >= 90 },
+  { id: 'speed_demon',   name: 'Speed Demon',        icon: '⚡', cond: s => s.totalServed >= 50 },
+];
+
+const TUTORIAL_STEPS = [
+  { text: 'Use <strong>WASD / Arrow Keys</strong> to move your bunny around the café.', step: '1 / 4' },
+  { text: '🐇 Walk to the <strong>kitchen counter</strong> (bottom of screen) to prepare drinks!', step: '2 / 4' },
+  { text: '☕ Customers will sit at tables — click/walk near them after preparing their order to <strong>serve it</strong>!', step: '3 / 4' },
+  { text: '⭐ Keep your <strong>reputation</strong> high by serving quickly. Earn coins to upgrade! Good luck! 🌙', step: '4 / 4' },
+];
+
+const LOADING_TIPS = [
+  'Brewing the first pot of Moon Latte...',
+  'Waking up the fireflies...',
+  'Setting the lanterns aglow...',
+  'Inviting the forest spirits...',
+  'Polishing the moon cookies...',
+  'Arranging the stargazing tables...',
+];
+
+const NIGHT_DURATION = 180; // seconds
+const NIGHT_CONFIGS = [
+  { maxCust: 3, spawnRate: 20, eventName: null },
+  { maxCust: 4, spawnRate: 17, eventName: 'Fairy Tea Night ✨' },
+  { maxCust: 5, spawnRate: 15, eventName: 'Dragon Dessert Night 🐲' },
+  { maxCust: 5, spawnRate: 13, eventName: 'Full Moon Festival 🌕' },
+  { maxCust: 6, spawnRate: 11, eventName: 'Spirit Gathering 👻' },
+  { maxCust: 6, spawnRate: 9,  eventName: 'Rainy Cozy Evening 🌧' },
+];
+
+// ----------------------------------------------------------------
+// AUDIO ENGINE
+// ----------------------------------------------------------------
+const Audio = (() => {
+  let ctx = null;
+  const vols = { music: 0.4, sfx: 0.6 };
+  let musicNode = null, gainMusic = null, gainSfx = null;
+
+  function init() {
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      gainMusic = ctx.createGain(); gainMusic.gain.value = vols.music;
+      gainSfx   = ctx.createGain(); gainSfx.gain.value   = vols.sfx;
+      gainMusic.connect(ctx.destination);
+      gainSfx.connect(ctx.destination);
+      startAmbient();
+    } catch(e) {}
+  }
+
+  function tone(freq, type, dur, gain=0.3, dest=null) {
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const g   = ctx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    g.gain.setValueAtTime(gain, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(g); g.connect(dest || gainSfx);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  }
+
+  function coin() {
+    tone(880, 'sine', 0.12, 0.25);
+    setTimeout(() => tone(1100, 'sine', 0.1, 0.2), 80);
+  }
+
+  function bell() {
+    tone(660, 'sine', 0.4, 0.2);
+    setTimeout(() => tone(990, 'sine', 0.3, 0.15), 120);
+  }
+
+  function sparkle() {
+    [1400,1600,1800].forEach((f,i) => setTimeout(() => tone(f,'sine',0.15,0.1), i*60));
+  }
+
+  function angry() {
+    tone(200,'sawtooth',0.3,0.15);
+  }
+
+  function startAmbient() {
+    if (!ctx) return;
+    // Soft lo-fi pad
+    const oscillators = [220, 330, 440, 165].map(f => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.value = 0.03;
+      o.connect(g); g.connect(gainMusic);
+      o.start();
+      return { osc: o, gain: g };
+    });
+    // Gentle melody
+    const melodyNotes = [523,587,659,698,784,698,659,587];
+    let mi = 0;
+    function playMelody() {
+      if (!ctx) return;
+      const f = melodyNotes[mi % melodyNotes.length];
+      tone(f, 'sine', 0.6, 0.08, gainMusic);
+      mi++;
+      setTimeout(playMelody, 1200 + Math.random()*400);
+    }
+    setTimeout(playMelody, 2000);
+  }
+
+  function setVol(type, v) { vols[type] = v; if (type==='music' && gainMusic) gainMusic.gain.value=v; if (type==='sfx' && gainSfx) gainSfx.gain.value=v; }
+  function resume() { if (ctx && ctx.state==='suspended') ctx.resume(); }
+
+  return { init, coin, bell, sparkle, angry, setVol, resume };
+})();
+
+// ----------------------------------------------------------------
+// GAME STATE
+// ----------------------------------------------------------------
+let G = null; // game state
+
+function createGameState() {
+  const saved = loadSave();
+  return {
+    // Persistent
+    coins: saved?.coins || 0,
+    totalCoins: saved?.totalCoins || 0,
+    night: saved?.night || 1,
+    rep: saved?.rep || 50,
+    unlockedItems: saved?.unlockedItems || ['moon_latte','hot_choco','lavender_tea','moon_cookies'],
+    upgrades: saved?.upgrades || {},
+    achievements: saved?.achievements || {},
+    stats: saved?.stats || { totalServed: 0, totalTips: 0, maxCombo: 0 },
+    // Session
+    customers: [],
+    particles: [],
+    sparkles: [],
+    bunny: { x: CANVAS_W/2, y: CANVAS_H/2 - 40, vx: 0, vy: 0, dir: 1, anim: 0, state: 'idle', carrying: null },
+    tables: TABLES.map(t => ({ ...t, occupied: false, customer: null })),
+    prepQueue: null,
+    activeOrder: null,
+    nightTimer: NIGHT_DURATION,
+    nightScore: 0,
+    servedCount: 0,
+    angerCount: 0,
+    combo: 0,
+    maxCombo: saved?.stats?.maxCombo || 0,
+    spawnTimer: 0,
+    running: false,
+    paused: false,
+    nightOver: false,
+    tutStep: 0,
+    tutDone: saved?.tutDone || false,
+    keys: {},
+    moonPhase: 0,
+    raindrops: [],
+    isRaining: false,
+    frameCount: 0,
+    lastTime: 0,
+    comboTimer: 0,
+    decor: saved?.decor || { carpet: false, fairyLights: false, fireplace: false, jukebox: false },
+    nightCfg: null,
+  };
+}
+
+function saveGame() {
+  const data = {
+    coins: G.coins,
+    totalCoins: G.totalCoins,
+    night: G.night,
+    rep: G.rep,
+    unlockedItems: G.unlockedItems,
+    upgrades: G.upgrades,
+    achievements: G.achievements,
+    stats: G.stats,
+    tutDone: G.tutDone,
+    decor: G.decor,
+  };
+  localStorage.setItem('moonlightcafe_save', JSON.stringify(data));
+}
+
+function loadSave() {
+  try { return JSON.parse(localStorage.getItem('moonlightcafe_save')); } catch { return null; }
+}
+
+// ----------------------------------------------------------------
+// CANVAS SETUP
+// ----------------------------------------------------------------
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  const scaleX = window.innerWidth / CANVAS_W;
+  const scaleY = window.innerHeight / CANVAS_H;
+  const scale  = Math.min(scaleX, scaleY);
+  canvas.width  = CANVAS_W;
+  canvas.height = CANVAS_H;
+  canvas.style.width  = (CANVAS_W * scale) + 'px';
+  canvas.style.height = (CANVAS_H * scale) + 'px';
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// ----------------------------------------------------------------
+// PARTICLE SYSTEM
+// ----------------------------------------------------------------
+function spawnParticles() {
+  if (!G) return;
+  const count = parseInt(document.getElementById('particles-count').value) || 40;
+  if (G.particles.length < count) {
+    G.particles.push({
+      x: Math.random() * CANVAS_W,
+      y: CANVAS_H + 10,
+      vx: (Math.random()-0.5) * 0.5,
+      vy: -(0.3 + Math.random()*0.6),
+      size: 1 + Math.random()*2,
+      alpha: 0.5 + Math.random()*0.5,
+      life: 1,
+      color: ['#ffd700','#c3aee8','#7fffd4','#ff9de2'][Math.floor(Math.random()*4)],
+    });
+  }
+  // Sparkles near lanterns
+  if (Math.random() < 0.08) {
+    G.sparkles.push({ x: 120+Math.random()*560, y: 60+Math.random()*80, life: 1, size: 2+Math.random()*3, color: '#ffd700' });
+  }
+}
+
+function updateParticles(dt) {
+  G.particles = G.particles.filter(p => {
+    p.x += p.vx; p.y += p.vy;
+    p.life -= dt * 0.15;
+    return p.y > -20 && p.life > 0;
+  });
+  G.sparkles = G.sparkles.filter(s => {
+    s.life -= dt * 1.5;
+    s.size *= 0.98;
+    return s.life > 0;
+  });
+}
+
+// ----------------------------------------------------------------
+// DRAWING HELPERS
+// ----------------------------------------------------------------
+function drawRoundRect(x,y,w,h,r,fill,stroke) {
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+}
+
+function drawText(text,x,y,size,color,align='center',font='Nunito') {
+  ctx.fillStyle = color;
+  ctx.font = `bold ${size}px "${font}"`;
+  ctx.textAlign = align;
+  ctx.fillText(text, x, y);
+}
+
+function drawEmoji(emoji,x,y,size=20) {
+  ctx.font = `${size}px serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(emoji, x, y);
+  ctx.textBaseline = 'alphabetic';
+}
+
+// ----------------------------------------------------------------
+// GAME RENDERING
+// ----------------------------------------------------------------
+function drawBackground() {
+  // Sky gradient
+  const grad = ctx.createLinearGradient(0,0,0,CANVAS_H);
+  grad.addColorStop(0, '#050510');
+  grad.addColorStop(0.4, '#0a0a1a');
+  grad.addColorStop(1, '#12082a');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,CANVAS_W,CANVAS_H);
+
+  // Moon
+  const t = G.frameCount * 0.01;
+  const moonX = 700, moonY = 60;
+  const moonGlow = ctx.createRadialGradient(moonX,moonY,10,moonX,moonY,80);
+  moonGlow.addColorStop(0,'rgba(255,248,231,0.15)');
+  moonGlow.addColorStop(1,'rgba(255,248,231,0)');
+  ctx.fillStyle = moonGlow;
+  ctx.beginPath(); ctx.arc(moonX,moonY,80,0,Math.PI*2); ctx.fill();
+
+  ctx.beginPath(); ctx.arc(moonX,moonY,28,0,Math.PI*2);
+  const moonFill = ctx.createRadialGradient(moonX-8,moonY-8,4,moonX,moonY,28);
+  moonFill.addColorStop(0,'#fff8e7'); moonFill.addColorStop(1,'#f5c842');
+  ctx.fillStyle = moonFill; ctx.fill();
+
+  // Stars
+  ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  for (let i=0; i<80; i++) {
+    const sx = ((i*137.5+50) % CANVAS_W);
+    const sy = ((i*89.3+20) % (CANVAS_H*0.55));
+    const ss = 0.8+Math.sin(G.frameCount*0.02+i)*0.5;
+    ctx.beginPath();
+    ctx.arc(sx,sy,ss,0,Math.PI*2);
+    ctx.globalAlpha = 0.4 + 0.4*Math.sin(G.frameCount*0.03+i*0.7);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // Fog outside window (top)
+  const fog = ctx.createLinearGradient(0,0,0,90);
+  fog.addColorStop(0,'rgba(100,80,160,0.12)');
+  fog.addColorStop(1,'rgba(100,80,160,0)');
+  ctx.fillStyle = fog;
+  ctx.fillRect(0,0,CANVAS_W,90);
+
+  // Window
+  ctx.fillStyle = 'rgba(20,10,50,0.8)';
+  drawRoundRect(20,20,200,90,8,'rgba(13,27,62,0.9)','rgba(155,142,196,0.4)');
+  ctx.strokeStyle='rgba(155,142,196,0.4)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(120,20); ctx.lineTo(120,110); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(20,65); ctx.lineTo(220,65); ctx.stroke();
+
+  // Raindrops
+  if (G.isRaining) {
+    ctx.strokeStyle='rgba(150,200,255,0.3)'; ctx.lineWidth=1;
+    G.raindrops.forEach(r => {
+      ctx.beginPath(); ctx.moveTo(r.x,r.y); ctx.lineTo(r.x-2,r.y+10); ctx.stroke();
+    });
+  }
+}
+
+function drawFloor() {
+  // Wood floor
+  const floorGrad = ctx.createLinearGradient(0,120,0,CANVAS_H);
+  floorGrad.addColorStop(0,'#2d1a0e');
+  floorGrad.addColorStop(1,'#1a0d06');
+  ctx.fillStyle = floorGrad;
+  ctx.fillRect(0,120,CANVAS_W,CANVAS_H-120);
+
+  // Floor planks
+  ctx.strokeStyle='rgba(100,60,30,0.3)'; ctx.lineWidth=1;
+  for (let y=130; y<CANVAS_H; y+=22) {
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(CANVAS_W,y); ctx.stroke();
+  }
+  for (let x=0; x<CANVAS_W; x+=80) {
+    ctx.beginPath(); ctx.moveTo(x,120); ctx.lineTo(x+(x%160 ? -20:20),CANVAS_H); ctx.stroke();
+  }
+
+  // Moon carpet
+  if (G.decor.carpet) {
+    ctx.globalAlpha = 0.5;
+    const carpetGrad = ctx.createRadialGradient(CANVAS_W/2,300,20,CANVAS_W/2,300,180);
+    carpetGrad.addColorStop(0,'rgba(124,77,255,0.4)');
+    carpetGrad.addColorStop(0.7,'rgba(72,40,180,0.2)');
+    carpetGrad.addColorStop(1,'rgba(72,40,180,0)');
+    ctx.fillStyle = carpetGrad;
+    ctx.beginPath(); ctx.ellipse(CANVAS_W/2,300,180,100,0,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  // Wall
+  ctx.fillStyle = '#1a1030';
+  ctx.fillRect(0,0,CANVAS_W,120);
+
+  // Wall shelf
+  ctx.fillStyle = '#5c3d2e';
+  ctx.fillRect(240,30,320,12);
+  drawEmoji('🫙',270,50,18); drawEmoji('🍯',310,50,18);
+  drawEmoji('🌿',355,50,18); drawEmoji('⭐',400,50,16);
+  drawEmoji('🫙',445,50,18); drawEmoji('🧪',490,50,18);
+
+  // Hanging lanterns
+  const lx = [80,200,350,480,620,740];
+  lx.forEach((lx_,i) => {
+    const flicker = 0.7 + 0.3*Math.sin(G.frameCount*0.1+i*1.3);
+    // Rope
+    ctx.strokeStyle='#5c3d2e'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(lx_,0); ctx.lineTo(lx_,75); ctx.stroke();
+    // Glow
+    ctx.globalAlpha = 0.15 * flicker;
+    const lg = ctx.createRadialGradient(lx_,88,5,lx_,88,40);
+    lg.addColorStop(0,'#ffd700'); lg.addColorStop(1,'rgba(255,215,0,0)');
+    ctx.fillStyle = lg;
+    ctx.beginPath(); ctx.arc(lx_,88,40,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha = 1;
+    // Lantern body
+    drawRoundRect(lx_-10,68,20,28,4,'#d4820a');
+    ctx.fillStyle=`rgba(255,215,0,${0.6*flicker})`;
+    drawRoundRect(lx_-8,70,16,24,3);
+    ctx.fillStyle=`rgba(255,200,0,${0.5*flicker})`;
+    ctx.fillRect(lx_-8,70,16,24);
+    // Lantern top
+    ctx.fillStyle='#5c3d2e';
+    ctx.fillRect(lx_-8,66,16,4);
+    ctx.fillRect(lx_-4,62,8,6);
+  });
+
+  // Fairy lights
+  if (G.decor.fairyLights) {
+    for (let i=0; i<20; i++) {
+      const fx = 30 + i*(CANVAS_W-60)/19;
+      const fy = 115 + Math.sin(i*0.8)*5;
+      const fc = ['#ffd700','#ff9de2','#7fffd4','#c3aee8'][i%4];
+      ctx.beginPath(); ctx.arc(fx,fy,3,0,Math.PI*2);
+      ctx.fillStyle=fc; ctx.fill();
+      ctx.globalAlpha=0.2+0.3*Math.sin(G.frameCount*0.12+i);
+      const flg=ctx.createRadialGradient(fx,fy,1,fx,fy,8);
+      flg.addColorStop(0,fc); flg.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=flg; ctx.beginPath(); ctx.arc(fx,fy,8,0,Math.PI*2); ctx.fill();
+      ctx.globalAlpha=1;
+    }
+  }
+
+  // Fireplace
+  if (G.decor.fireplace) {
+    const fx=665, fy=420;
+    drawRoundRect(fx,fy,70,60,6,'#3d1f0a');
+    ctx.fillStyle='#1a0a00'; ctx.fillRect(fx+8,fy+10,54,40);
+    // Fire
+    const fireColors=['#ff6b00','#ff9500','#ffd700','#ff3d00'];
+    for (let i=0;i<8;i++) {
+      const t=G.frameCount*0.15+i;
+      ctx.globalAlpha=0.7;
+      ctx.fillStyle=fireColors[i%4];
+      ctx.beginPath();
+      ctx.ellipse(fx+15+i*6, fy+45-Math.abs(Math.sin(t))*20, 5, 10+Math.abs(Math.sin(t))*8, 0, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  // Jukebox
+  if (G.decor.jukebox) {
+    drawRoundRect(30,380,50,70,8,'#4a0e78');
+    ctx.fillStyle='#6a2a98'; ctx.fillRect(38,390,34,25);
+    drawEmoji('🎵',55,420,16);
+    // Spinning note
+    const angle=G.frameCount*0.05;
+    ctx.save(); ctx.translate(55,420); ctx.rotate(angle);
+    ctx.fillStyle='#ffd700'; ctx.font='12px serif'; ctx.textAlign='center'; ctx.fillText('♪',0,0);
+    ctx.restore();
+  }
+}
+
+function drawTables() {
+  G.tables.forEach((table, i) => {
+    if (i >= 4 + (G.upgrades.bigger_cafe || 0)*2) return; // locked tables
+    const tx=table.x, ty=table.y, tw=table.w, th=table.h;
+
+    // Table shadow
+    ctx.globalAlpha=0.3;
+    ctx.fillStyle='#000';
+    drawRoundRect(tx+4,ty+4,tw,th,8);
+    ctx.globalAlpha=1;
+
+    // Table surface
+    const tGrad=ctx.createLinearGradient(tx,ty,tx,ty+th);
+    tGrad.addColorStop(0,'#c4956a'); tGrad.addColorStop(1,'#8b5e3c');
+    drawRoundRect(tx,ty,tw,th,8,null,null);
+    ctx.fillStyle=tGrad; ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.1)'; ctx.lineWidth=1; ctx.stroke();
+
+    // Table legs
+    ctx.fillStyle='#5c3d2e';
+    [[tx+8,ty+th],[tx+tw-8,ty+th],[tx+8,ty+th],[tx+tw-8,ty+th]].forEach((p,j) => {
+      if (j<2) { ctx.fillRect(p[0]-3,p[1],6,16); }
+    });
+
+    // Plate on table if customer seated
+    if (table.customer && table.customer.state === 'seated') {
+      ctx.fillStyle='rgba(255,255,255,0.8)';
+      ctx.beginPath(); ctx.arc(tx+tw/2,ty+th/2,10,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='rgba(200,200,200,0.5)'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(tx+tw/2,ty+th/2,12,0,Math.PI*2); ctx.stroke();
+    }
+
+    // Candle on table
+    ctx.fillStyle='rgba(255,220,150,0.4)';
+    ctx.beginPath(); ctx.arc(tx+tw-12,ty+8,5,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#ffd700'; ctx.fillRect(tx+tw-14,ty+4,4,6);
+    ctx.fillStyle='#ff9500';
+    const cf=0.7+0.3*Math.sin(G.frameCount*0.15+i);
+    ctx.fillRect(tx+tw-13, ty+2, 2, 4*cf);
+  });
+}
+
+function drawKitchenCounter() {
+  const kx=0, ky=CANVAS_H-100, kw=CANVAS_W, kh=100;
+  // Counter
+  const cGrad=ctx.createLinearGradient(kx,ky,kx,ky+kh);
+  cGrad.addColorStop(0,'#8b5e3c'); cGrad.addColorStop(1,'#5c3d2e');
+  ctx.fillStyle=cGrad; ctx.fillRect(kx,ky,kw,kh);
+  ctx.strokeStyle='rgba(255,255,255,0.1)'; ctx.lineWidth=2;
+  ctx.strokeRect(kx,ky,kw,kh);
+
+  // Counter top stripe
+  ctx.fillStyle='#c4956a'; ctx.fillRect(kx,ky,kw,8);
+
+  // Equipment on counter
+  drawEmoji('🍵',100,CANVAS_H-55,28);
+  drawEmoji('🫖',200,CANVAS_H-55,28);
+  drawEmoji('🎂',330,CANVAS_H-55,24);
+  drawEmoji('🧁',420,CANVAS_H-55,24);
+  drawEmoji('🔧',530,CANVAS_H-55,24);
+  drawEmoji('📋',640,CANVAS_H-55,24);
+  drawEmoji('☕',720,CANVAS_H-55,28);
+
+  // Steam from cups
+  [100,200,720].forEach(sx => {
+    for (let j=0;j<3;j++) {
+      const st=G.frameCount*0.05+j*0.8;
+      ctx.globalAlpha=0.3*Math.abs(Math.sin(st));
+      ctx.strokeStyle='#fff'; ctx.lineWidth=1.5;
+      ctx.beginPath();
+      ctx.moveTo(sx+Math.sin(st)*4, CANVAS_H-72);
+      ctx.bezierCurveTo(sx+8*Math.sin(st+1),CANVAS_H-82,sx-8*Math.sin(st),CANVAS_H-92,sx+Math.sin(st+2)*4,CANVAS_H-100);
+      ctx.stroke();
+    }
+  });
+  ctx.globalAlpha=1;
+
+  // Label
+  drawText('🧑‍🍳 Kitchen', CANVAS_W/2, ky+18, 13, 'rgba(255,255,255,0.5)');
+}
+
+function drawCustomers() {
+  G.customers.forEach(c => {
+    if (c.state === 'leaving' && c.leaveAnim < 0) return;
+    const cx=c.x, cy=c.y;
+    const anim=Math.sin(G.frameCount*0.15)*2;
+
+    // Shadow
+    ctx.globalAlpha=0.2;
+    ctx.fillStyle='#000';
+    ctx.beginPath(); ctx.ellipse(cx,cy+18,16,5,0,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=1;
+
+    // Body
+    ctx.font=`28px serif`;
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+
+    if (c.state==='walking') {
+      ctx.save(); ctx.translate(cx,cy+anim*0.5); ctx.fillText(c.type.emoji,0,0); ctx.restore();
+    } else if (c.state==='seated') {
+      ctx.save(); ctx.translate(cx,cy);
+      if (c.happy>0.7) ctx.fillText(c.type.emoji,0,0);
+      else if (c.happy>0.3) ctx.fillText(c.type.emoji,0,0);
+      else { ctx.globalAlpha=0.7+0.3*Math.sin(G.frameCount*0.3); ctx.fillText(c.type.emoji,0,0); }
+      ctx.restore();
+    } else {
+      ctx.save(); ctx.translate(cx,cy); ctx.fillText(c.type.emoji,0,0); ctx.restore();
+    }
+
+    ctx.textBaseline='alphabetic';
+
+    // Patience bar
+    if (c.state==='seated' && !c.served) {
+      const pw=40, ph=5;
+      const ratio=c.patience/c.maxPatience;
+      ctx.fillStyle='rgba(0,0,0,0.4)';
+      drawRoundRect(cx-pw/2,cy-26,pw,ph,3);
+      ctx.fillStyle=ratio>0.5?'#4caf50':ratio>0.25?'#ff9800':'#f44336';
+      drawRoundRect(cx-pw/2,cy-26,pw*ratio,ph,3);
+      // Shake if impatient
+      if (ratio < 0.25) {
+        const shake=(Math.random()-0.5)*3;
+        ctx.save(); ctx.translate(shake,0);
+      }
+    }
+
+    // Emotion bubble
+    if (c.state==='seated') {
+      if (c.justServed) {
+        drawEmoji('😊',cx+12,cy-30,16);
+        drawEmoji('⭐',cx+22,cy-40,14);
+      } else if (c.patience/c.maxPatience < 0.3) {
+        drawEmoji('😠',cx+12,cy-30,16);
+      }
+    }
+    if (c.state==='angry') {
+      drawEmoji('💢',cx+10,cy-30,16);
+    }
+  });
+}
+
+function drawBunny() {
+  const b=G.bunny;
+  const anim=Math.sin(G.frameCount*0.2)*3;
+  const isMoving=Math.abs(b.vx)>0.1||Math.abs(b.vy)>0.1;
+
+  // Shadow
+  ctx.globalAlpha=0.25;
+  ctx.fillStyle='#000';
+  ctx.beginPath(); ctx.ellipse(b.x,b.y+14,14,4,0,0,Math.PI*2); ctx.fill();
+  ctx.globalAlpha=1;
+
+  // Body
+  ctx.save();
+  ctx.translate(b.x, b.y + (isMoving ? anim*0.5 : 0));
+  if (b.dir < 0) ctx.scale(-1,1);
+
+  // Bunny ears
+  ctx.fillStyle='#f5c5d0';
+  ctx.beginPath(); ctx.ellipse(-7,-22,5,12,0.2,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(7,-22,5,12,-0.2,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#ffb3c1';
+  ctx.beginPath(); ctx.ellipse(-7,-22,3,9,0.2,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(7,-22,3,9,-0.2,0,Math.PI*2); ctx.fill();
+
+  // Body
+  const bodyGrad=ctx.createRadialGradient(0,0,2,0,0,16);
+  bodyGrad.addColorStop(0,'#fff5f8'); bodyGrad.addColorStop(1,'#f0d0da');
+  ctx.fillStyle=bodyGrad;
+  ctx.beginPath(); ctx.ellipse(0,0,14,16,0,0,Math.PI*2); ctx.fill();
+
+  // Apron
+  ctx.fillStyle='#c3aee8';
+  ctx.fillRect(-8,2,16,10);
+  ctx.fillStyle='#fff'; ctx.font='8px serif'; ctx.textAlign='center'; ctx.fillText('☕',0,10);
+
+  // Face
+  ctx.fillStyle='#333';
+  ctx.beginPath(); ctx.arc(-4,-3,2,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(4,-3,2,0,Math.PI*2); ctx.fill();
+  // Nose
+  ctx.fillStyle='#ffb3c1';
+  ctx.beginPath(); ctx.arc(0,0,2,0,Math.PI*2); ctx.fill();
+  // Smile/frown
+  ctx.strokeStyle='#333'; ctx.lineWidth=1.5;
+  ctx.beginPath();
+  if (b.state==='happy') { ctx.arc(0,2,5,0.2,Math.PI-0.2); }
+  else if (b.state==='sad') { ctx.arc(0,6,5,Math.PI+0.2,-0.2); }
+  else { ctx.moveTo(-3,3); ctx.lineTo(3,3); }
+  ctx.stroke();
+
+  // Moon accessory
+  ctx.fillStyle='#ffd700';
+  ctx.font='10px serif'; ctx.textAlign='center'; ctx.fillText('🌙',-14,-10);
+
+  // Carrying item
+  if (b.carrying) {
+    const item=MENU_ITEMS.find(m=>m.id===b.carrying);
+    if (item) {
+      ctx.font='18px serif'; ctx.fillText(item.icon, 16, -10);
+    }
+  }
+
+  ctx.restore();
+}
+
+function drawParticles() {
+  G.particles.forEach(p => {
+    ctx.globalAlpha = p.alpha * p.life;
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+    ctx.fill();
+  });
+  G.sparkles.forEach(s => {
+    ctx.globalAlpha = s.life;
+    ctx.fillStyle = s.color;
+    ctx.font = `${s.size*4}px serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText('✦', s.x, s.y);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function drawOrderBubbles() {
+  G.customers.forEach(c => {
+    if (c.state !== 'seated' || c.served) return;
+    const item = MENU_ITEMS.find(m => m.id === c.order);
+    if (!item) return;
+    const bx = c.x, by = c.y - 40;
+    drawRoundRect(bx-28,by-18,56,22,8,'#fff8e7');
+    ctx.fillStyle='#333'; ctx.font='bold 11px Nunito'; ctx.textAlign='center';
+    ctx.fillText(item.icon+' '+item.name.split(' ')[0], bx, by-2);
+  });
+}
+
+function render() {
+  ctx.clearRect(0,0,CANVAS_W,CANVAS_H);
+  drawBackground();
+  drawFloor();
+  drawTables();
+  drawKitchenCounter();
+  drawParticles();
+  drawCustomers();
+  drawBunny();
+  drawOrderBubbles();
+}
+
+// ----------------------------------------------------------------
+// CUSTOMER LOGIC
+// ----------------------------------------------------------------
+function getAvailableTable() {
+  const maxTables = 4 + (G.upgrades.bigger_cafe||0)*2;
+  for (let i=0; i<Math.min(maxTables, G.tables.length); i++) {
+    if (!G.tables[i].occupied) return G.tables[i];
+  }
+  return null;
+}
+
+function spawnCustomer() {
+  const table = getAvailableTable();
+  if (!table) return;
+
+  const cfgMax = Math.min(G.nightCfg.maxCust, G.tables.filter((_,i)=>i<4+(G.upgrades.bigger_cafe||0)*2).length);
+  if (G.customers.filter(c=>c.state!=='leaving'&&c.state!=='gone').length >= cfgMax) return;
+
+  const type = CUSTOMER_TYPES[Math.floor(Math.random()*CUSTOMER_TYPES.length)];
+  const availItems = MENU_ITEMS.filter(m => G.unlockedItems.includes(m.id));
+  const order = availItems[Math.floor(Math.random()*availItems.length)];
+
+  const patBonus = 1 + (G.upgrades.patience_charm||0)*0.15 + (G.upgrades.better_tables||0)*0.10;
+  const maxPat = 18 * type.patience * patBonus;
+
+  table.occupied = true;
+  const c = {
+    id: Date.now() + Math.random(),
+    type,
+    order: order.id,
+    table,
+    x: Math.random() < 0.5 ? -30 : CANVAS_W+30,
+    y: -30,
+    targetX: table.x + table.w/2,
+    targetY: table.y - 5,
+    state: 'walking',
+    patience: maxPat,
+    maxPatience: maxPat,
+    happy: 1,
+    served: false,
+    justServed: false,
+    leaveAnim: 0,
+    tipMult: type.tip,
+  };
+  G.customers.push(c);
+  table.customer = c;
+  Audio.bell();
+  notify('✨ ' + type.name + ' arrived!', 'info');
+}
+
+function updateCustomers(dt) {
+  const moveSpeed = 120 + (G.upgrades.speed_boost||0)*10;
+
+  G.customers.forEach(c => {
+    if (c.state==='walking') {
+      const dx = c.targetX - c.x;
+      const dy = c.targetY - c.y;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if (dist < 3) {
+        c.x = c.targetX; c.y = c.targetY;
+        c.state = 'seated';
+      } else {
+        c.x += (dx/dist)*moveSpeed*dt;
+        c.y += (dy/dist)*moveSpeed*dt;
+      }
+    }
+
+    if (c.state==='seated' && !c.served) {
+      c.patience -= dt;
+      c.happy = c.patience / c.maxPatience;
+      if (c.patience <= 0) {
+        // Customer leaves angry
+        c.state = 'angry';
+        c.table.occupied = false;
+        c.table.customer = null;
+        G.rep = Math.max(0, G.rep - 6);
+        G.combo = 0;
+        G.angerCount++;
+        Audio.angry();
+        notify('😠 ' + c.type.name + ' left upset! -6 rep', 'bad');
+        updateHUD();
+        setTimeout(() => {
+          c.state = 'leaving';
+          c.targetX = Math.random() < 0.5 ? -50 : CANVAS_W+50;
+          c.targetY = -50;
+        }, 800);
+      }
+    }
+
+    if (c.state==='leaving') {
+      const dx=c.targetX-c.x, dy=c.targetY-c.y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if (dist<5) { c.state='gone'; }
+      else { c.x+=(dx/dist)*100*dt; c.y+=(dy/dist)*100*dt; }
+    }
+  });
+
+  G.customers = G.customers.filter(c => c.state!=='gone');
+}
+
+// ----------------------------------------------------------------
+// BUNNY LOGIC
+// ----------------------------------------------------------------
+function updateBunny(dt) {
+  const b = G.bunny;
+  const speed = 140 + (G.upgrades.speed_boost||0)*10;
+  let dx=0, dy=0;
+
+  if (G.keys['ArrowLeft']||G.keys['a']||G.keys['A']) { dx=-1; b.dir=-1; }
+  if (G.keys['ArrowRight']||G.keys['d']||G.keys['D']) { dx=1; b.dir=1; }
+  if (G.keys['ArrowUp']||G.keys['w']||G.keys['W']) dy=-1;
+  if (G.keys['ArrowDown']||G.keys['s']||G.keys['S']) dy=1;
+
+  if (dx!==0||dy!==0) {
+    const len=Math.sqrt(dx*dx+dy*dy);
+    b.vx = dx/len*speed; b.vy = dy/len*speed;
+  } else {
+    b.vx *= 0.8; b.vy *= 0.8;
+  }
+
+  b.x = Math.max(20, Math.min(CANVAS_W-20, b.x + b.vx*dt));
+  b.y = Math.max(125, Math.min(CANVAS_H-115, b.y + b.vy*dt));
+
+  // At kitchen = prep available
+  if (b.y > CANVAS_H-130) {
+    if (!G.prepQueue && !b.carrying) {
+      showPrepPanel();
+    }
+  } else {
+    hidePrepPanel();
+  }
+
+  // Near customer with carrying = serve
+  if (b.carrying) {
+    G.customers.forEach(c => {
+      if (c.state!=='seated'||c.served) return;
+      if (c.order!==b.carrying) return;
+      const dx=b.x-c.x, dy=b.y-c.y;
+      if (Math.sqrt(dx*dx+dy*dy) < 50) {
+        serveCustomer(c);
+      }
+    });
+  }
+}
+
+function serveCustomer(c) {
+  if (c.served) return;
+  c.served = true;
+  c.state = 'served';
+  c.justServed = true;
+
+  const item = MENU_ITEMS.find(m=>m.id===c.order);
+  const speedBonus = c.patience/c.maxPatience;
+  const tipMult = 1 + (G.upgrades.tip_magnet||0)*0.2 + (G.upgrades.music_box ? 0.1 : 0);
+  const basePay = item.price;
+  const tip = Math.floor(basePay * 0.3 * speedBonus * c.tipMult * tipMult);
+  const earned = basePay + tip;
+
+  G.coins += earned;
+  G.totalCoins += earned;
+  G.nightScore += earned;
+  G.servedCount++;
+  G.stats.totalServed++;
+  G.combo++;
+  if (G.combo > G.maxCombo) G.maxCombo = G.combo;
+  if (G.combo > G.stats.maxCombo) G.stats.maxCombo = G.combo;
+
+  const repGain = Math.floor(4 * speedBonus) + (G.upgrades.soft_lighting||0);
+  G.rep = Math.min(100, G.rep + repGain);
+
+  G.bunny.carrying = null;
+  G.bunny.state = 'happy';
+  setTimeout(()=>{ G.bunny.state='idle'; }, 1500);
+
+  Audio.coin(); Audio.sparkle();
+  spawnFloatEmoji('🪙+'+earned, c.x, c.y-20);
+  if (tip > 0) spawnFloatEmoji('💰tip!', c.x, c.y-40);
+
+  notify(`✨ Served! +${earned} coins${tip>0?` (tip +${tip}!)`:''}`, 'good');
+
+  if (G.combo >= 3) showCombo();
+
+  updateHUD();
+  checkAchievements();
+
+  // Customer leaves happy after a moment
+  setTimeout(() => {
+    c.state = 'leaving';
+    c.targetX = Math.random()<0.5 ? -50 : CANVAS_W+50;
+    c.targetY = -50;
+    c.table.occupied = false;
+    c.table.customer = null;
+  }, 2000);
+
+  saveGame();
+}
+
+function spawnFloatEmoji(text, x, y) {
+  const el = document.createElement('div');
+  el.className = 'float-emoji';
+  el.textContent = text;
+  el.style.left = (canvas.offsetLeft + x * (canvas.offsetWidth/CANVAS_W)) + 'px';
+  el.style.top  = (canvas.offsetTop  + y * (canvas.offsetHeight/CANVAS_H)) + 'px';
+  document.getElementById('game-screen').appendChild(el);
+  setTimeout(()=>el.remove(), 1200);
+}
+
+// ----------------------------------------------------------------
+// PREP SYSTEM
+// ----------------------------------------------------------------
+function showPrepPanel() {
+  const panel = document.getElementById('prep-panel');
+  panel.classList.add('active');
+  const itemsEl = document.getElementById('prep-items');
+  const waitingOrders = G.customers.filter(c=>c.state==='seated'&&!c.served).map(c=>c.order);
+  if (waitingOrders.length === 0) {
+    itemsEl.innerHTML = '<span style="color:var(--lavender);font-size:0.8rem">No orders yet — wait for customers!</span>';
+    document.getElementById('prep-title').textContent = '🍽 Kitchen Ready';
+    return;
+  }
+  document.getElementById('prep-title').textContent = '🧑‍🍳 Select order to prepare:';
+  const shown = [...new Set(waitingOrders)];
+  itemsEl.innerHTML = shown.map(id => {
+    const item = MENU_ITEMS.find(m=>m.id===id);
+    if (!item) return '';
+    return `<div class="prep-item" data-id="${id}" onclick="startPrep('${id}')">
+      <span>${item.icon}</span><span>${item.name.split(' ').slice(0,2).join(' ')}</span>
+    </div>`;
+  }).join('');
+}
+
+function hidePrepPanel() {
+  if (!G.prepQueue) {
+    document.getElementById('prep-panel').classList.remove('active');
+  }
+}
+
+function startPrep(itemId) {
+  if (G.bunny.carrying) { notify('Already carrying an order!','info'); return; }
+  if (G.prepQueue) { notify('Already preparing!','info'); return; }
+
+  const item = MENU_ITEMS.find(m=>m.id===itemId);
+  if (!item) return;
+
+  G.prepQueue = { itemId, progress: 0, total: item.time };
+  const speedMult = 1 + (G.upgrades.kitchen_pro||0)*0.15 + (G.upgrades.multi_prep||0)*0.2;
+  G.prepQueue.total = item.time / speedMult;
+
+  document.getElementById('prep-title').textContent = `Preparing ${item.icon} ${item.name}...`;
+  document.getElementById('prep-items').innerHTML = `<div style="font-size:2rem">${item.icon}</div>`;
+  document.getElementById('prep-progress').style.width = '0%';
+
+  Audio.sparkle();
+}
+
+function updatePrep(dt) {
+  if (!G.prepQueue) return;
+  G.prepQueue.progress += dt;
+  const ratio = Math.min(1, G.prepQueue.progress / G.prepQueue.total);
+  document.getElementById('prep-progress').style.width = (ratio*100)+'%';
+
+  if (ratio >= 1) {
+    const item = MENU_ITEMS.find(m=>m.id===G.prepQueue.itemId);
+    G.bunny.carrying = G.prepQueue.itemId;
+    G.prepQueue = null;
+    hidePrepPanel();
+    notify(`✅ ${item.name} ready! Deliver it!`, 'good');
+    Audio.bell();
+  }
+}
+
+function showCombo() {
+  const el = document.getElementById('combo-display');
+  el.textContent = `🔥 ${G.combo}x COMBO!`;
+  el.classList.add('show');
+  G.comboTimer = 2;
+}
+
+// ----------------------------------------------------------------
+// RAIN & AMBIENT
+// ----------------------------------------------------------------
+function updateRain() {
+  const cfg = G.nightCfg;
+  G.isRaining = G.night >= 6 || (cfg && cfg.eventName && cfg.eventName.includes('Rainy'));
+
+  if (G.isRaining) {
+    while (G.raindrops.length < 60) {
+      G.raindrops.push({ x: Math.random()*CANVAS_W, y: Math.random()*CANVAS_H*0.5 });
+    }
+    G.raindrops.forEach(r => {
+      r.y += 3; r.x -= 1;
+      if (r.y > CANVAS_H*0.5 || r.x < 0) { r.x=Math.random()*CANVAS_W; r.y=0; }
+    });
+  }
+}
+
+// ----------------------------------------------------------------
+// NIGHT TIMER
+// ----------------------------------------------------------------
+function updateNightTimer(dt) {
+  G.nightTimer -= dt;
+  const ratio = G.nightTimer / NIGHT_DURATION;
+  document.getElementById('hud-timer-bar').style.width = (ratio*100)+'%';
+  const m = Math.floor(G.nightTimer/60);
+  const s = Math.floor(G.nightTimer%60);
+  document.getElementById('hud-time').textContent = m+':'+(s<10?'0':'')+s;
+
+  if (G.nightTimer <= 0) {
+    endNight();
+  }
+}
+
+function endNight(failed=false) {
+  if (G.nightOver) return;
+  G.nightOver = true;
+  G.running = false;
+
+  saveGame();
+
+  if (failed || G.rep <= 0) {
+    showGameOver();
+  } else {
+    showWin();
+  }
+}
+
+// ----------------------------------------------------------------
+// HUD UPDATE
+// ----------------------------------------------------------------
+function updateHUD() {
+  document.getElementById('hud-coins').textContent = G.coins;
+  document.getElementById('hud-rep').textContent = Math.floor(G.rep);
+  document.getElementById('hud-rep-bar').style.width = G.rep+'%';
+  document.getElementById('hud-night').textContent = G.night;
+  document.getElementById('shop-coins').textContent = G.coins;
+}
+
+// ----------------------------------------------------------------
+// NOTIFICATIONS
+// ----------------------------------------------------------------
+function notify(msg, type='info') {
+  if (!document.getElementById('notif-toggle').checked) return;
+  const el = document.createElement('div');
+  el.className = `notif ${type}`;
+  el.textContent = msg;
+  document.getElementById('notifications').appendChild(el);
+  setTimeout(()=>el.remove(), 2000);
+}
+
+// ----------------------------------------------------------------
+// ACHIEVEMENTS
+// ----------------------------------------------------------------
+function checkAchievements() {
+  ACHIEVEMENTS.forEach(a => {
+    if (G.achievements[a.id]) return;
+    const state = { totalServed: G.stats.totalServed, night: G.night, totalCoins: G.totalCoins, maxCombo: G.maxCombo, rep: G.rep };
+    if (a.cond(state)) {
+      G.achievements[a.id] = true;
+      showAchievement(a);
+      saveGame();
+    }
+  });
+}
+
+function showAchievement(a) {
+  const popup = document.getElementById('achievement-popup');
+  document.getElementById('achieve-icon').textContent = a.icon;
+  document.getElementById('achieve-name').textContent = a.name;
+  popup.classList.add('show');
+  Audio.sparkle();
+  notify('🏆 Achievement: '+a.name, 'good');
+  setTimeout(()=>popup.classList.remove('show'), 3000);
+}
+
+// ----------------------------------------------------------------
+// TUTORIAL
+// ----------------------------------------------------------------
+function updateTutorial() {
+  if (G.tutDone) { document.getElementById('tutorial-panel').style.display='none'; return; }
+  const s = TUTORIAL_STEPS[G.tutStep];
+  document.getElementById('tut-text').innerHTML = s.text;
+  document.getElementById('tut-step').textContent = 'Step ' + s.step;
+
+  // Auto advance tutorial
+  if (G.tutStep===0 && (G.keys['w']||G.keys['a']||G.keys['s']||G.keys['d']||G.keys['ArrowUp'])) G.tutStep=1;
+  if (G.tutStep===1 && G.bunny.y > CANVAS_H-130) G.tutStep=2;
+  if (G.tutStep===2 && G.bunny.carrying) G.tutStep=3;
+  if (G.tutStep===3 && G.servedCount>0) { G.tutDone=true; document.getElementById('tutorial-panel').style.display='none'; saveGame(); }
+}
+
+// ----------------------------------------------------------------
+// GAME LOOP
+// ----------------------------------------------------------------
+let animFrameId = null;
+
+function gameLoop(timestamp) {
+  if (!G.running) return;
+
+  const dt = Math.min((timestamp - G.lastTime)/1000, 0.05);
+  G.lastTime = timestamp;
+  G.frameCount++;
+
+  if (!G.paused) {
+    // Spawn customers
+    G.spawnTimer -= dt;
+    if (G.spawnTimer <= 0) {
+      G.spawnTimer = G.nightCfg.spawnRate * (0.8 + Math.random()*0.4);
+      spawnCustomer();
+    }
+
+    updateBunny(dt);
+    updateCustomers(dt);
+    updatePrep(dt);
+    spawnParticles();
+    updateParticles(dt);
+    updateRain();
+    updateNightTimer(dt);
+    updateTutorial();
+
+    // Combo timer
+    if (G.comboTimer > 0) {
+      G.comboTimer -= dt;
+      if (G.comboTimer <= 0) {
+        document.getElementById('combo-display').classList.remove('show');
+        G.combo = 0;
+      }
+    }
+  }
+
+  render();
+  animFrameId = requestAnimationFrame(gameLoop);
+}
+
+// ----------------------------------------------------------------
+// GAME OVER / WIN SCREENS
+// ----------------------------------------------------------------
+function showGameOver() {
+  const overlay = document.getElementById('gameover-overlay');
+  document.getElementById('go-subtitle').textContent = G.rep<=0 ? 'Your reputation hit zero...' : 'The night has ended.';
+  document.getElementById('go-stats').innerHTML = `
+    <div class="stat-row"><span>Customers Served</span><span>${G.servedCount}</span></div>
+    <div class="stat-row"><span>Coins Earned</span><span>🪙${G.nightScore}</span></div>
+    <div class="stat-row"><span>Best Combo</span><span>🔥${G.maxCombo}x</span></div>
+    <div class="stat-row"><span>Reputation</span><span>⭐${Math.floor(G.rep)}</span></div>
+  `;
+  overlay.classList.add('active');
+}
+
+function showWin() {
+  const overlay = document.getElementById('win-overlay');
+  const titles = ['🌟 Night Complete!','✨ Well Done!','🌙 Night Over!','🏆 Amazing!','⭐ Stellar Night!'];
+  document.getElementById('win-title').textContent = titles[Math.min(G.night-1,titles.length-1)];
+  const subs = ['Wonderful work, little bunny!','The customers loved it!','Another magical night!','You\'re a star barista!','The forest spirits are pleased!'];
+  document.getElementById('win-subtitle').textContent = subs[Math.min(G.night-1,subs.length-1)];
+
+  const stars = G.rep>=80?3:G.rep>=60?2:1;
+  document.getElementById('win-stats').innerHTML = `
+    <div style="font-size:2rem;margin:10px 0">${'⭐'.repeat(stars)}</div>
+    <div class="stat-row"><span>Customers Served</span><span>${G.servedCount}</span></div>
+    <div class="stat-row"><span>Coins Earned</span><span>🪙${G.nightScore}</span></div>
+    <div class="stat-row"><span>Best Combo</span><span>🔥${G.maxCombo}x</span></div>
+    <div class="stat-row"><span>Final Reputation</span><span>⭐${Math.floor(G.rep)}</span></div>
+  `;
+  overlay.classList.add('active');
+}
+
+// ----------------------------------------------------------------
+// SHOP SYSTEM
+// ----------------------------------------------------------------
+let shopTab = 'café';
+
+function openShop() {
+  document.getElementById('shop-overlay').classList.add('active');
+  renderShop();
+}
+
+function renderShop() {
+  document.getElementById('shop-coins').textContent = G.coins;
+  const grid = document.getElementById('shop-grid');
+  const items = SHOP_ITEMS[shopTab] || [];
+  grid.innerHTML = items.map(item => {
+    const level = G.upgrades[item.id] || 0;
+    const isMax = level >= item.maxLevel;
+    const cost = item.cost * (level+1);
+    const canAfford = G.coins >= cost;
+    return `<div class="shop-item ${isMax?'maxed':''}" onclick="${isMax?'':''} shopBuy('${item.id}')">
+      <div class="shop-item-icon">${item.icon}</div>
+      <div class="shop-item-name">${item.name} ${level>0?'(Lv '+level+')':''}</div>
+      <div class="shop-item-desc">${item.desc}</div>
+      <div class="shop-item-cost ${!canAfford&&!isMax?'cant-afford':''}">${isMax?'✅ MAX':'🪙'+cost}</div>
+    </div>`;
+  }).join('');
+}
+
+function shopBuy(itemId) {
+  const allItems = [...SHOP_ITEMS.café,...SHOP_ITEMS.skills,...SHOP_ITEMS.decor];
+  const item = allItems.find(i=>i.id===itemId);
+  if (!item) return;
+  const level = G.upgrades[itemId] || 0;
+  if (level >= item.maxLevel) return;
+  const cost = item.cost * (level+1);
+  if (G.coins < cost) { notify('Not enough coins! 🪙','bad'); return; }
+
+  G.coins -= cost;
+  G.upgrades[itemId] = level+1;
+
+  // Apply decor effects
+  if (itemId==='moon_carpet') G.decor.carpet=true;
+  if (itemId==='fairy_lights') G.decor.fairyLights=true;
+  if (itemId==='fireplace') G.decor.fireplace=true;
+  if (itemId==='music_box') G.decor.jukebox=true;
+
+  Audio.coin();
+  notify(`✅ Upgraded ${item.name}!`, 'good');
+  updateHUD();
+  renderShop();
+  saveGame();
+  checkAchievements();
+}
+window.shopBuy = shopBuy;
+
+// ----------------------------------------------------------------
+// RECIPE BOOK
+// ----------------------------------------------------------------
+function openRecipes() {
+  document.getElementById('recipe-overlay').classList.add('active');
+  renderRecipes();
+}
+
+function renderRecipes() {
+  const grid = document.getElementById('recipe-grid');
+  grid.innerHTML = MENU_ITEMS.map(item => {
+    const unlocked = G.unlockedItems.includes(item.id);
+    return `<div class="recipe-card ${unlocked?'':'locked'}">
+      <div class="recipe-icon">${unlocked?item.icon:'🔒'}</div>
+      <div class="recipe-name">${unlocked?item.name:'???'}</div>
+      <div class="recipe-type">${item.type}</div>
+      ${unlocked?`<div class="recipe-time">⏱${item.time}s | 🪙${item.price}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+// Unlock items as nights progress
+function unlockNightItems() {
+  MENU_ITEMS.forEach(item => {
+    if (item.unlockAt <= G.night && !G.unlockedItems.includes(item.id)) {
+      G.unlockedItems.push(item.id);
+      notify(`📖 New recipe: ${item.name}!`, 'good');
+    }
+  });
+}
+
+// ----------------------------------------------------------------
+// INPUT HANDLING
+// ----------------------------------------------------------------
+document.addEventListener('keydown', e => {
+  if (!G) return;
+  G.keys[e.key] = true;
+  Audio.resume();
+  if (e.key==='Escape') togglePause();
+  if (e.key==='Tab') { e.preventDefault(); openShop(); }
+});
+document.addEventListener('keyup', e => { if (G) G.keys[e.key] = false; });
+
+canvas.addEventListener('click', e => {
+  if (!G || !G.running || G.paused) return;
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = CANVAS_W/rect.width, scaleY = CANVAS_H/rect.height;
+  const cx = (e.clientX-rect.left)*scaleX;
+  const cy = (e.clientY-rect.top)*scaleY;
+
+  // Click on order item in prep area if in kitchen
+  if (G.bunny.y > CANVAS_H-130 && !G.bunny.carrying && !G.prepQueue) {
+    const waitingOrders = [...new Set(G.customers.filter(c=>c.state==='seated'&&!c.served).map(c=>c.order))];
+    if (waitingOrders.length>0) startPrep(waitingOrders[0]);
+  }
+  Audio.resume();
+});
+
+document.addEventListener('touchstart', () => Audio.resume(), {once:true});
+
+// ----------------------------------------------------------------
+// PAUSE
+// ----------------------------------------------------------------
+function togglePause() {
+  if (!G || G.nightOver) return;
+  G.paused = !G.paused;
+  document.getElementById('pause-overlay').classList.toggle('active', G.paused);
+}
+
+document.getElementById('hud-pause-btn').onclick = togglePause;
+document.getElementById('btn-resume').onclick = () => { G.paused=false; document.getElementById('pause-overlay').classList.remove('active'); };
+document.getElementById('btn-quit').onclick = () => {
+  G.running = false;
+  document.getElementById('pause-overlay').classList.remove('active');
+  showScreen('menu-screen');
+};
+
+// ----------------------------------------------------------------
+// SHOP TABS
+// ----------------------------------------------------------------
+document.querySelectorAll('.shop-tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.shop-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    shopTab = tab.dataset.tab;
+    renderShop();
+  };
+});
+
+document.getElementById('btn-shop').onclick = openShop;
+document.getElementById('btn-close-shop').onclick = () => document.getElementById('shop-overlay').classList.remove('active');
+document.getElementById('btn-recipe-pause').onclick = () => { document.getElementById('pause-overlay').classList.remove('active'); openRecipes(); };
+document.getElementById('btn-close-recipe').onclick = () => document.getElementById('recipe-overlay').classList.remove('active');
+
+// Settings
+function openSettings() { document.getElementById('settings-overlay').classList.add('active'); }
+document.getElementById('btn-settings-pause').onclick = openSettings;
+document.getElementById('btn-close-settings').onclick = () => document.getElementById('settings-overlay').classList.remove('active');
+document.getElementById('btn-settings-menu').onclick = openSettings;
+document.getElementById('vol-music').oninput = e => Audio.setVol('music', e.target.value/100);
+document.getElementById('vol-sfx').oninput = e => Audio.setVol('sfx', e.target.value/100);
+
+// Game over
+document.getElementById('btn-retry').onclick = () => {
+  document.getElementById('gameover-overlay').classList.remove('active');
+  startGame(G.night);
+};
+document.getElementById('btn-go-menu').onclick = () => {
+  document.getElementById('gameover-overlay').classList.remove('active');
+  showScreen('menu-screen');
+};
+
+// Win
+document.getElementById('btn-next-night').onclick = () => {
+  const nextNight = G.night+1;
+  G.night = nextNight;
+  saveGame();
+  document.getElementById('win-overlay').classList.remove('active');
+  startGame(nextNight);
+};
+document.getElementById('btn-win-shop').onclick = () => {
+  document.getElementById('win-overlay').classList.remove('active');
+  document.getElementById('pause-overlay').classList.add('active');
+  G.paused = true;
+  openShop();
+};
+
+document.getElementById('btn-recipes').onclick = openRecipes;
+
+// ----------------------------------------------------------------
+// START GAME
+// ----------------------------------------------------------------
+function startGame(night=1) {
+  G = createGameState();
+  G.night = night;
+  G.nightCfg = NIGHT_CONFIGS[Math.min(night-1, NIGHT_CONFIGS.length-1)];
+  G.running = true;
+  G.paused = false;
+  G.nightOver = false;
+  G.lastTime = performance.now();
+  G.nightTimer = NIGHT_DURATION;
+  G.spawnTimer = 3;
+  G.frameCount = 0;
+  G.bunny = { x:CANVAS_W/2, y:220, vx:0, vy:0, dir:1, anim:0, state:'idle', carrying:null };
+
+  unlockNightItems();
+  updateHUD();
+
+  // Show event notification
+  if (G.nightCfg.eventName) {
+    setTimeout(()=>notify('🌟 Special: '+G.nightCfg.eventName,'good'),1000);
+  }
+
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  showScreen('game-screen');
+  animFrameId = requestAnimationFrame(ts => { G.lastTime=ts; gameLoop(ts); });
+}
+
+// ----------------------------------------------------------------
+// MENU STARS ANIMATION
+// ----------------------------------------------------------------
+function initMenuStars() {
+  const canvas = document.getElementById('menuStarsCanvas');
+  const c = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const stars = Array.from({length:150}, () => ({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    size: 0.5+Math.random()*2,
+    speed: 0.1+Math.random()*0.3,
+    angle: Math.random()*Math.PI*2,
+  }));
+
+  const particles = Array.from({length:30}, () => ({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    vy: -(0.2+Math.random()*0.5),
+    size: 1+Math.random()*2,
+    color: ['#ffd700','#c3aee8','#7fffd4','#ff9de2'][Math.floor(Math.random()*4)],
+    alpha: Math.random(),
+  }));
+
+  let frame=0;
+  function menuAnim() {
+    c.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach((s,i) => {
+      c.globalAlpha = 0.3+0.5*Math.abs(Math.sin(frame*0.02+i));
+      c.fillStyle='white';
+      c.beginPath(); c.arc(s.x,s.y,s.size,0,Math.PI*2); c.fill();
+    });
+    particles.forEach(p => {
+      p.y += p.vy; if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width;}
+      c.globalAlpha=0.4*p.alpha; c.fillStyle=p.color;
+      c.beginPath(); c.arc(p.x,p.y,p.size,0,Math.PI*2); c.fill();
+    });
+    c.globalAlpha=1;
+    frame++;
+    if(document.getElementById('menu-screen').classList.contains('active')) requestAnimationFrame(menuAnim);
+  }
+  menuAnim();
+}
+
+// ----------------------------------------------------------------
+// SCREEN MANAGEMENT
+// ----------------------------------------------------------------
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id==='menu-screen') {
+    setTimeout(initMenuStars,50);
+    if (loadSave()) document.getElementById('btn-continue').style.display='inline-flex';
+  }
+}
+
+// ----------------------------------------------------------------
+// LOADING SEQUENCE
+// ----------------------------------------------------------------
+function runLoading() {
+  const bar = document.getElementById('loading-bar');
+  const tip = document.getElementById('loading-tip');
+  let progress = 0;
+  let tipIdx = 0;
+
+  const interval = setInterval(() => {
+    progress += 8 + Math.random()*15;
+    bar.style.width = Math.min(progress,100)+'%';
+    if (tipIdx < LOADING_TIPS.length-1 && progress > tipIdx*20) {
+      tip.textContent = LOADING_TIPS[++tipIdx];
+    }
+    if (progress >= 100) {
+      clearInterval(interval);
+      setTimeout(() => showScreen('menu-screen'), 400);
+    }
+  }, 180);
+}
+
+// ----------------------------------------------------------------
+// MENU BUTTONS
+// ----------------------------------------------------------------
+document.getElementById('btn-start').onclick = () => {
+  Audio.init();
+  startGame(1);
+};
+document.getElementById('btn-continue').onclick = () => {
+  Audio.init();
+  const saved = loadSave();
+  startGame(saved?.night || 1);
+};
+
+// ----------------------------------------------------------------
+// BOOT
+// ----------------------------------------------------------------
+Audio.init();
+runLoading();
+</script>
+</body>
+</html>
